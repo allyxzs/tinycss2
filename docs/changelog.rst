@@ -2,6 +2,12 @@ Changelog
 =========
 
 
+Unreleased
+----------
+
+* Return ``None`` instead of crashing on empty ``color()`` function
+
+
 Version 1.5.1
 -------------
 

@@ -218,6 +218,14 @@ def test_color_currentcolor_5():
         assert parse_color5(value) == 'currentcolor'
 
 
+@pytest.mark.parametrize('invalid', ['color()', 'color( )', 'color(/* comment */)'])
+def test_color_empty_function_does_not_crash(invalid):
+    # An empty color() function is not a valid color value, so parse_color
+    # must return None per its documented contract, not raise ValueError.
+    assert parse_color4(invalid) is None
+    assert parse_color5(invalid) is None
+
+
 @json_test()
 def test_color_function_4(input):
     return _build_color(parse_color4(input))

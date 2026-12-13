@@ -180,6 +180,8 @@ def parse_color(input):
             if token.type not in ('whitespace', 'comment')]
         name = token.lower_name
         if name == 'color':
+            if not tokens:
+                return
             space, *tokens = tokens
         length = len(tokens)
         if length in (5, 7) and all(token == ',' for token in tokens[1::2]):

@@ -58,6 +58,8 @@ def parse_color(input, color_schemes=None):
         alpha = []
 
         if name == 'color':
+            if not tokens:
+                return
             space, *tokens = tokens
 
         old_syntax = all(token == ',' for token in tokens[1::2])
